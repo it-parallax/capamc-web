@@ -1,0 +1,12 @@
+# Dokploy 用 Docker Compose 部署。
+# 内容改动 push → CI 校验 → Dokploy 重新构建镜像并滚动部署。
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    ports:
+      - "3000:3000"

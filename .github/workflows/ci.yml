@@ -1,0 +1,24 @@
+name: CI
+
+# 内容/代码 push 到 main 时做构建校验（含 Zod 内容契约）。
+# 实际部署由 Dokploy 的 Git 集成在 push 后自动重建镜像完成。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"

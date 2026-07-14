@@ -1,0 +1,62 @@
+/*
+ * theme.css — 唯一设计令牌源（换肤入口）
+ * ---------------------------------------------------------------
+ * 全站所有颜色 / 字体 / 圆角 / 间距 / 动效都在这里定义。
+ * 组件只引用这些令牌（如 bg-seal、text-ink、font-display），
+ * 绝不写字面 hex / px。换一套观感 = 只改这个文件。
+ *
+ * 默认主题：「印章 · 双语」(seal)
+ * 增加新主题：复制一个 [data-theme="xxx"] 块，覆盖需要变的令牌即可。
+ */
+
+@theme {
+  /* ---- 颜色 ---- */
+  --color-paper: #fcfaf5; /* 亮米白 · 页面底 */
+  --color-paper-sunk: #f4f0e6; /* 次级底色 · 分区 */
+  --color-ink: #171a21; /* 墨黑 · 标题/正文 */
+  --color-ink-soft: #55585a; /* 次级文字 */
+  --color-seal: #c23a2e; /* 朱砂/印章红 · 强调（克制使用） */
+  --color-seal-deep: #9c2b22; /* 印章红 hover/按压 */
+  --color-jade: #2f6b5b; /* 青瓷绿 · 学生/社团 */
+  --color-gold: #b8862f; /* 金铜 · 荣誉/奖学金 */
+  --color-line: #e7e1d5; /* 细分隔线 */
+
+  /* ---- 字体（Latin 由 next/font 注入变量；CJK 用系统栈回退） ---- */
+  --font-display: var(--font-bricolage), "Songti SC", serif;
+  --font-body: var(--font-inter), "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-cjk-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-cjk-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* ---- 圆角 ---- */
+  --radius-seal: 6px; /* 印章方块 */
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  /* ---- 布局节奏（--container-* 生成 max-w-content / max-w-reading） ---- */
+  --spacing-gutter: 1.5rem;
+  --container-content: 76rem; /* ~1216px 内容最大宽 */
+  --container-reading: 42rem; /* 正文阅读宽 */
+
+  /* ---- 动效 ---- */
+  --motion-fast: 140ms;
+  --motion-base: 240ms;
+  --motion-slow: 520ms;
+  --ease-seal: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * 备选主题示例：theme="plain"（去印章红、走青灰极简）。
+ * 换肤只需在 <html data-theme="plain">，页面/组件零改动。
+ */
+[data-theme="plain"] {
+  --color-paper: #ffffff;
+  --color-paper-sunk: #f5f6f7;
+  --color-ink: #14181d;
+  --color-ink-soft: #5b6068;
+  --color-seal: #3a5a78;
+  --color-seal-deep: #294056;
+  --color-jade: #3a5a78;
+  --color-gold: #6b7280;
+  --color-line: #e6e8ea;
+}

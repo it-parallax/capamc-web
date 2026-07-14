@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+
+/* 中文字体工具类由 theme.css 的 --font-cjk-* 令牌自动生成：
+   font-cjk-serif / font-cjk-sans */
+
+/* 照片统一处理：duotone(ink/paper)，让原站照片融入色板 */
+@utility duotone {
+  filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: multiply;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :lang(zh) {
+    font-family: var(--font-cjk-sans);
+  }
+  ::selection {
+    background-color: var(--color-seal);
+    color: var(--color-paper);
+  }
+  /* 键盘焦点可见 */
+  :focus-visible {
+    outline: 2px solid var(--color-seal);
+    outline-offset: 2px;
+  }
+}
+
+/* markdown 富文本正文样式 */
+.rich {
+  max-width: var(--container-reading);
+  color: var(--color-ink);
+  line-height: 1.75;
+}
+.rich > * + * {
+  margin-top: 1.1em;
+}
+.rich h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2em;
+  color: var(--color-ink);
+}
+.rich :lang(zh) h2,
+.rich h2:lang(zh) {
+  font-family: var(--font-cjk-serif);
+}
+.rich h3 {
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-top: 1.6em;
+}
+.rich a {
+  color: var(--color-seal);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.rich a:hover {
+  color: var(--color-seal-deep);
+}
+.rich ul,
+.rich ol {
+  padding-left: 1.25rem;
+}
+.rich ul {
+  list-style: disc;
+}
+.rich ol {
+  list-style: decimal;
+}
+.rich li + li {
+  margin-top: 0.4em;
+}
+.rich blockquote {
+  border-left: 3px solid var(--color-seal);
+  padding-left: 1rem;
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+.rich strong {
+  font-weight: 600;
+}
+
+/* 尊重系统「减少动态效果」 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

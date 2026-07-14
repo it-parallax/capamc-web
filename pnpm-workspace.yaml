@@ -1,0 +1,3 @@
+# 允许 sharp 运行安装脚本（next/image 图片优化需要其原生二进制）
+allowBuilds:
+  sharp: true
