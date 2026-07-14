@@ -32,8 +32,12 @@ pnpm build              # 生产构建（含内容 Zod 校验，字段写错即�
 > 不兼容，会报警告）。要在本地预览生产版本，用 Docker（与线上一致）：
 
 ```bash
-docker compose up --build   # http://localhost:3000
+docker compose -f docker-compose.yml -f docker-compose.local.yml up --build   # http://localhost:3000
 ```
+
+> 注：根目录的 `docker-compose.yml` 不发布主机端口（只有 `expose`），避免和 Dokploy
+> 服务器上其他项目抢 3000 端口。`docker-compose.local.yml` 只是本地预览时叠加的端口映射，
+> Dokploy 部署不会用到这个文件。
 
 ---
 
