@@ -1,6 +1,6 @@
 ---
 hero:
-  eyebrow: "Founded 2016 · Montgomery County, MD"
+  eyebrow: "Chinese American Parent Association – Montgomery County · Founded 2016"
   heading: "Building bridges for our children's future"
   intro: "A 501(c)(3) nonprofit serving and advocating for Chinese American families across Montgomery County Public Schools."
   primary:
